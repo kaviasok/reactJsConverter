@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "StyleFingerprint",
+  "type": "object",
+  "properties": {
+    "folder_structure": { "type": "array", "items": { "type": "string" } },
+    "naming_rules": { "type": "array", "items": { "type": "string" } },
+    "hooks_patterns": { "type": "array", "items": { "type": "string" } },
+    "state_management": { "type": "array", "items": { "type": "string" } },
+    "component_conventions": { "type": "array", "items": { "type": "string" } },
+    "lint_format": { "type": "array", "items": { "type": "string" } }
+  }
+}

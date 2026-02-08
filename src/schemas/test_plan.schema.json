@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TestPlan",
+  "type": "object",
+  "required": ["smoke_tests", "interaction_tests", "render_assertions", "mocks_needed", "constraints_notes"],
+  "properties": {
+    "smoke_tests": { "type": "array", "items": { "type": "string" } },
+    "interaction_tests": { "type": "array", "items": { "type": "string" } },
+    "render_assertions": { "type": "array", "items": { "type": "string" } },
+    "mocks_needed": { "type": "array", "items": { "type": "string" } },
+    "constraints_notes": { "type": ["string", "array"] }
+  }
+}

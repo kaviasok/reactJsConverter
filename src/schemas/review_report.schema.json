@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ReviewReport",
+  "type": "object",
+  "required": ["parity_checks", "risk_score", "recommended_action"],
+  "properties": {
+    "parity_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "check": { "type": "string" },
+          "result": { "enum": ["PASS", "FAIL"] },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "missing_handlers": { "type": "array", "items": { "type": "string" } },
+    "changed_side_effects": { "type": "array", "items": { "type": "string" } },
+    "style_deviations_from_repo": { "type": "array", "items": { "type": "string" } },
+    "risk_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "recommended_action": { "type": "string" }
+  }
+}

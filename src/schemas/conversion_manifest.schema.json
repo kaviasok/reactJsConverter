@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ConversionManifest",
+  "type": "object",
+  "required": ["component_mapping", "state_store_mapping", "events_handlers_mapping", "lifecycle_mapping", "api_ajax_mapping", "unknowns"],
+  "properties": {
+    "component_mapping": { "type": "object" },
+    "state_store_mapping": { "type": "object" },
+    "events_handlers_mapping": { "type": "object" },
+    "lifecycle_mapping": { "type": "object" },
+    "api_ajax_mapping": { "type": "object" },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "confidence": { "type": "object", "additionalProperties": { "type": "number" } }
+  }
+}

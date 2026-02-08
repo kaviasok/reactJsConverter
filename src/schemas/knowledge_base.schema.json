@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KnowledgeBase",
+  "type": "object",
+  "required": ["repo_overview", "extjs_inventory", "react_inventory", "shared_conventions", "conversion_rules_seed"],
+  "properties": {
+    "repo_overview": {
+      "type": "object",
+      "properties": {
+        "top_folders": { "type": "array", "items": { "type": "string" } },
+        "counts_by_type": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "total_files": { "type": "integer" }
+      }
+    },
+    "extjs_inventory": { "type": "array", "items": { "$ref": "#/definitions/ExtJSFileEntry" } },
+    "react_inventory": { "type": "array", "items": { "$ref": "#/definitions/ReactFileEntry" } },
+    "shared_conventions": { "type": "object" },
+    "conversion_rules_seed": { "type": "array", "items": { "type": "object" } }
+  },
+  "definitions": {
+    "ExtJSFileEntry": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "stores": { "type": "array", "items": { "type": "string" } },
+        "controllers": { "type": "array" },
+        "views": { "type": "array" },
+        "listeners": { "type": "array" },
+        "grids": { "type": "array" },
+        "forms": { "type": "array" },
+        "plugins": { "type": "array" },
+        "ajax_calls": { "type": "array" }
+      }
+    },
+    "ReactFileEntry": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "component_names": { "type": "array" },
+        "hooks_used": { "type": "array" },
+        "state_pattern": { "type": "string" }
+      }
+    }
+  }
+}
